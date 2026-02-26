@@ -10,6 +10,43 @@ Run SPEC CPU 2017 benchmark on OpenHarmony/HarmonyOS NEXT. Please update SPEC CP
 
 It currently supports running SPEC CPU 2017 int rate-1 and fp rate-1.
 
+## New Features
+
+### CPU Core Pinning
+
+Added dynamic CPU core pinning with two modes:
+
+- **Hard Mode**: Direct `sched_setaffinity` for cores within the cpuset
+- **Soft Mode**: QoS + `util_clamp` guidance for cores outside the cpuset (e.g., ultra-large cores)
+
+Includes automatic detection of CPU topology, hmmac-safe pinning strategy, and a watchdog to maintain affinity during benchmark execution. See [docs/cpu-pinning-analysis.md](docs/cpu-pinning-analysis.md) for technical details.
+
+### Enhanced UI
+
+- CPU core selector for per-core benchmarking
+- CPU topology display (logical/physical cores, SMT detection)
+- Real-time pinning diagnostics
+- Benchmark cancellation support
+- Kernel info display (version, uptime)
+
+### Fortran Cross-Compilation
+
+Fortran benchmarks (503, 507, 521, 527, 548, 549, 554) require separate cross-compilation using `flang-new-20`.
+
+- `build-fortran.sh` — unified build script for all Fortran benchmarks
+- `build-fortran-libs.sh` — build Fortran runtime libraries from LLVM source
+- `ohos-toolchain.cmake` — CMake toolchain for OpenHarmony cross-compilation
+
+See [docs/build-fortran.md](docs/build-fortran.md) for setup and usage instructions.
+
+### New Native APIs
+
+- `cpuTopology()` — CPU topology information
+- `pinDiag(core)` — pinning diagnostics
+- `getEffectiveCpuset()` — effective cpuset query
+- `cancelBenchmark()` — terminate running benchmark
+- `kernelInfo()` — kernel version and uptime
+
 ## Usage
 
 How to build on macOS (missing support for benchmarks that use Fortran):
